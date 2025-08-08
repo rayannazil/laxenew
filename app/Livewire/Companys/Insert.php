@@ -8,7 +8,7 @@ use App\Models\Company;
 
 class Insert extends Component
 {
-     #[Validate('required|unique:Companys,companyname')]
+     #[Validate('required|unique:companys,companyname')]
     public $companyname = '';
 
     public function store()

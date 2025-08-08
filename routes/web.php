@@ -131,7 +131,7 @@ return view('returnproducts.create');
 })->name('returnproducts.create');
 
 
-Route::get('/dashboards',function(){
+Route::get('/',function(){
 return view('dashboards.create');
 })->name('dashboards.create');
 

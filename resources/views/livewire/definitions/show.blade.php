@@ -12,6 +12,8 @@
                     </div>
                 </div>
 
+                
+
                 <div class="col-md-3">
                     <label for="selected_type" class="form-label small text-muted mb-1">تصفية حسب النوع</label>
                     <select class="form-select" wire:model.live="selected_type" id="selected_type">
@@ -35,6 +37,21 @@
                         </button>
                     </div>
                 </div>
+
+                <div class="col-md-3">
+    <div class="btn-group w-100" role="group" style="height: 35px">
+        <button wire:click="filterDelivery('all')" type="button" class="btn btn-outline-secondary btn-sm">
+            <i class="fas fa-list me-1"></i> الكل
+        </button>
+        <button wire:click="filterDelivery(true)" type="button" class="btn btn-outline-success btn-sm">
+            <i class="fas fa-check me-1"></i> مجاني
+        </button>
+        <button wire:click="filterDelivery(false)" type="button" class="btn btn-outline-danger btn-sm">
+            <i class="fas fa-times me-1"></i> غير مجاني
+        </button>
+    </div>
+</div>
+
             </div>
 
             <!-- Table Section -->
@@ -45,12 +62,13 @@
                             <th width="40" class="text-center">#</th>
                             <th class="text-center">الاسم</th>
                             <th class="text-center" width="40">الكود</th>
-                            <th class="text-center" width="200">الباركود</th>
-                            <th class="text-center" width="200">النوع</th>
+                            <th class="text-center" width="130">الباركود</th>
+                            <th class="text-center" width="140">النوع</th>
                             <th width="100" class="text-center">الحالة</th>
+                            <th width="120" class="text-center">التوصيل</th>
                             <th class="text-center" width="40">المدين</th>
                             <th width="80" class="text-center">صورة</th>
-                            <th width="100" class="text-center">الإجراءات</th>
+                            <th width="40" class="text-center">الإجراءات</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -81,7 +99,22 @@
                                         </span>
                                     @endif
                                 </td>
+
+<td class="text-center">
+                                    @if ($definition->delivery_type)
+                                        <span class="badge bg-success bg-opacity-10 text-success">
+                                            <i class="fas fa-check"></i> نعم
+                                        </span>
+                                    @else
+                                        <span class="badge bg-danger bg-opacity-10 text-danger">
+                                            <i class="fas fa-times"></i> لا
+                                        </span>
+                                    @endif
+                                </td>
+
                                 <td class="text-center">{{ $definition->madin }}</td>
+                                
+
                                 <td class="text-center">
                                     @if ($definition->image && file_exists(public_path('storage/' . $definition->image)))
                                         <img src="{{ asset('storage/' . $definition->image) }}" width="40"
@@ -99,11 +132,11 @@
                                             <i class="fas fa-edit"></i>
                                         </button>
 
-                                        <button
+                                        {{-- <button
                                             wire:click.prevent="$dispatch('confirm', { id: {{ $definition->id }} })"
                                             class="btn btn-sm btn-icon btn-outline-danger">
                                             <i class="fas fa-trash-alt"></i>
-                                        </button>
+                                        </button> --}}
                                     </div>
                                 </td>
                             </tr>
@@ -168,51 +201,71 @@
 
     <!-- Add Definition Modal -->
 
+    @script
+        <script>
+            Livewire.on('definitionUpdated', ({
+                id
+            }) => {
+                const modal = document.getElementById('Edit' + id);
+                if (modal) {
+                    const modalInstance = bootstrap.Modal.getInstance(modal);
+                    if (modalInstance) {
+                        modalInstance.hide();
+                    }
+                }
+
+                // Show success toast (optional)
+                Toast.fire({
+                    icon: 'success',
+                    title: 'تم التحديث بنجاح.'
+                });
+            });
+        </script>
+    @endscript
+
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-    @script
-        <script>
-            $wire.on("confirm", (event) => {
-                Swal.fire({
-                    title: "تأكيد الحذف",
-                    text: "هل أنت متأكد من رغبتك في حذف هذا العنصر؟ لا يمكن التراجع عن هذه العملية.",
-                    icon: "warning",
-                    showCancelButton: true,
-                    confirmButtonColor: "#3085d6",
-                    cancelButtonColor: "#d33",
-                    confirmButtonText: "نعم، احذف!",
-                    cancelButtonText: "إلغاء",
-                    reverseButtons: true
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        $wire.dispatch("delete", {
-                            id: event.id
-                        });
-                    }
-                });
-            });
+    <script>
+        window.Toast = Swal.mixin({
+            toast: true,
+            position: 'top-start',
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true,
+            didOpen: (toast) => {
+                toast.addEventListener('mouseenter', Swal.stopTimer);
+                toast.addEventListener('mouseleave', Swal.resumeTimer);
+            }
+        });
 
-            // Show success message after actions
-            $wire.on("showSuccessMessage", (message) => {
-                Toast.fire({
+        document.addEventListener('livewire:load', () => {
+            Livewire.on('showSuccessMessage', (message) => {
+                window.Toast.fire({
                     icon: 'success',
                     title: message
                 });
             });
 
-            // Initialize Toast
-            const Toast = Swal.mixin({
-                toast: true,
-                position: 'top-end',
-                showConfirmButton: false,
-                timer: 3000,
-                timerProgressBar: true,
-                didOpen: (toast) => {
-                    toast.addEventListener('mouseenter', Swal.stopTimer)
-                    toast.addEventListener('mouseleave', Swal.resumeTimer)
-                }
+            Livewire.on('confirm', (event) => {
+                Swal.fire({
+                    title: 'تأكيد الحذف',
+                    text: 'هل أنت متأكد من رغبتك في حذف هذا العنصر؟ لا يمكن التراجع عن هذه العملية.',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'نعم، احذف!',
+                    cancelButtonText: 'إلغاء',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        Livewire.emit('delete', event.id);
+                    }
+                });
             });
-        </script>
-    @endscript
+        });
+    </script>
+
+
 </div>

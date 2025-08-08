@@ -18,14 +18,14 @@ return new class extends Migration
             $table->string('barcode')->unique();
             $table->string('madin')->nullable();
             $table->string('image')->nullable();
-
+            $table->boolean('delivery_type')->default(false);
 
             // Foreign key relationship
             $table->unsignedBigInteger('type_id');
             $table->foreign('type_id')
                 ->references('id')
                 ->on('types')
-                ->onUpdate('cascade') ->onDelete('cascade');
+                ->onUpdate('cascade')->onDelete('cascade');
             $table->string('is_active')->default('active');
             $table->timestamps();
         });

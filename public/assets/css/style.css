@@ -506,10 +506,7 @@ body {
     transition: background-color 0.15s ease;
 }
 
-#product-table tr:hover * {
-    background-color: #a7d1f7;
-    cursor: pointer;
-}
+
 
 .btn-sm {
     padding: 0.2rem 0.4rem;

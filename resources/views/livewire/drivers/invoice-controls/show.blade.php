@@ -93,7 +93,7 @@
             <select id="nameDriver" wire:model.live="selected_driver" class="form-select shadow-sm">
                 <option value="">اختر السائق</option>
                 @foreach ($drivers as $driver)
-                    <option value="{{ $driver->nameDriver }}">
+                    <option value="{{ $driver->id }}">
                         {{ $driver->nameDriver }}
                     </option>
                 @endforeach
@@ -284,89 +284,59 @@
 
                             </td>
                             <td class="text-center">
-    <div class="dropdown">
-        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" 
-                data-bs-toggle="dropdown" 
-                aria-expanded="false" 
-                aria-label="Invoice actions">
-            <i class="fas fa-ellipsis-h"></i>
-        </button>
-        <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="min-width: 220px;">
-            <!-- Print -->
-            <li>
-                <button class="dropdown-item d-flex align-items-center py-2" wire:click="print({{ $invoice->id }})">
-                    <div class="icon-container bg-primary bg-opacity-10 p-2 rounded me-2">
-                        <i class="fas fa-print text-primary fs-6"></i>
-                    </div>
-                    <span class="fw-medium">طباعة</span>
-                </button>
-            </li>
-            
-            <!-- Add Products -->
-            <li>
-                <button class="dropdown-item d-flex align-items-center py-2" 
-                        data-bs-toggle="modal"
-                        data-bs-target="#addinvoiceproduct"
-                        wire:click="numinvoice({{ $invoice->num_invoice_sell }})">
-                    <div class="icon-container bg-success bg-opacity-10 p-2 rounded me-2">
-                        <i class="fas fa-cart-plus text-success fs-6"></i>
-                    </div>
-                    <span class="fw-medium">إضافة منتجات</span>
-                </button>
-            </li>
-            
-            <!-- Mark as Paid -->
-            <li>
-                <button class="dropdown-item d-flex align-items-center py-2" wire:click="payment({{ $invoice->id }})">
-                    <div class="icon-container bg-success bg-opacity-10 p-2 rounded me-2">
-                        <i class="fas fa-check-circle text-success fs-6"></i>
-                    </div>
-                    <span class="fw-medium">تم الدفع</span>
-                </button>
-            </li>
-            
-            <!-- Edit Invoice -->
-            <li>
-                <button class="dropdown-item d-flex align-items-center py-2" 
-                        data-bs-toggle="modal"
-                        data-bs-target="#EditInvoice"
-                        wire:click="numinvoice({{ $invoice->num_invoice_sell }})">
-                    <div class="icon-container bg-warning bg-opacity-10 p-2 rounded me-2">
-                        <i class="fas fa-edit text-warning fs-6"></i>
-                    </div>
-                    <span class="fw-medium">تعديل الفاتورة</span>
-                </button>
-            </li>
-            
-            <!-- Edit Driver -->
-            <li>
-                <button class="dropdown-item d-flex align-items-center py-2"
-                        wire:click="openDriverModal({{ $invoice->id }})"
-                        data-bs-toggle="modal" 
-                        data-bs-target="#editDriverModal">
-                    <div class="icon-container bg-info bg-opacity-10 p-2 rounded me-2">
-                        <i class="fas fa-user-edit text-info fs-6"></i>
-                    </div>
-                    <span class="fw-medium">تعديل السائق</span>
-                </button>
-            </li>
-            
-            <!-- Divider -->
-            <li><hr class="dropdown-divider my-1"></li>
-            
-            <!-- Delete -->
-            <li>
-                <button class="dropdown-item d-flex align-items-center py-2 text-danger"
-                        wire:click.prevent="$dispatch('confirmDelete', { id: {{ $invoice->id }} })">
-                    <div class="icon-container bg-danger bg-opacity-10 p-2 rounded me-2">
-                        <i class="fas fa-trash-alt text-danger fs-6"></i>
-                    </div>
-                    <span class="fw-medium">حذف الفاتورة</span>
-                </button>
-            </li>
-        </ul>
-    </div>
-</td>
+                                <div class="dropstart">
+                                    <button class="btn btn-outline-secondary dropdown-toggle"
+                                        data-bs-toggle="dropdown" aria-expanded="false" aria-label="Invoice actions">
+                                        <i class="fas fa-ellipsis-h"></i>
+                                    </button>
+                                    <ul class="dropdown-menu shadow p-2"
+                                        style="width: auto; white-space: nowrap; margin-right: 10px;">
+                                        <li class="d-inline-block">
+                                            <button class="btn btn-outline-primary mx-1"
+                                                wire:click="print({{ $invoice->id }})" title="طباعة">
+                                                <i class="fas fa-print"></i>
+                                            </button>
+                                        </li>
+                                        <li class="d-inline-block">
+                                            <button class="btn btn-outline-success mx-1" data-bs-toggle="modal"
+                                                data-bs-target="#addinvoiceproduct"
+                                                wire:click="numinvoice({{ $invoice->num_invoice_sell }})"
+                                                title="إضافة منتجات">
+                                                <i class="fas fa-cart-plus"></i>
+                                            </button>
+                                        </li>
+                                        <li class="d-inline-block">
+                                            <button class="btn btn-outline-dark mx-1"
+                                                wire:click="payment({{ $invoice->id }})" title="تم الدفع">
+                                                <i class="fas fa-dollar-sign"></i>
+                                            </button>
+                                        </li>
+                                        <li class="d-inline-block">
+                                            <button class="btn btn-outline-warning mx-1" data-bs-toggle="modal"
+                                                data-bs-target="#EditInvoice"
+                                                wire:click="numinvoice({{ $invoice->num_invoice_sell }})"
+                                                title="تعديل الفاتورة">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                        </li>
+                                        <li class="d-inline-block">
+                                            <button class="btn btn-outline-info mx-1"
+                                                wire:click="openDriverModal({{ $invoice->id }})"
+                                                data-bs-toggle="modal" data-bs-target="#editDriverModal"
+                                                title="تعديل السائق">
+                                                <i class="fas fa-user-edit"></i>
+                                            </button>
+                                        </li>
+                                        <li class="d-inline-block">
+                                            <button class="btn btn-outline-danger mx-1"
+                                                wire:click.prevent="$dispatch('confirmDelete', { id: {{ $invoice->id }} })"
+                                                title="حذف الفاتورة">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </td>
                         </tr>
                     @empty
                         <tr>

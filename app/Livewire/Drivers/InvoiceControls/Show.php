@@ -289,7 +289,7 @@ class Show extends Component
                 $q->whereHas(
                     'customer.driver', // Note the added relationship
                     fn($q2) =>
-                    $q2->where('nameDriver', $this->selected_driver)
+                    $q2->where('driver_id', $this->selected_driver)
                 )
             );
 

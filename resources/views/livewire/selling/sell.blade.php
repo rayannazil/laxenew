@@ -189,7 +189,7 @@
                             </thead>
                             <tbody id="product-table-body">
                                 @forelse ($products as $product)
-                                    <tr>
+                                    <tr wire:click="addProduct({{ $product->id }})" style="cursor: pointer;">
                                         <td>{{ $product->definition->name }}</td>
                                         <td class="text-center">{{ $product->definition->barcode }}</td>
                                         <td class="text-center">{{ $product->definition->code }}</td>
@@ -211,8 +211,8 @@
                                         </td>
 
                                         <td>
-                                            <button class="btn btn-sm btn-primary"
-                                                wire:click="addProduct({{ $product->id }})">Add
+                                            <button class="btn btn-outline-primary"
+                                                wire:click.stop="addProduct({{ $product->id }})">إضافة
                                             </button>
                                         </td>
                                     </tr>
@@ -240,7 +240,7 @@
                     <div class="table-responsive">
                         <table class="table table-striped table-hover mb-0" id="product-table">
                             <thead class="table-light">
-                                <tr>
+                                <tr >
                                     <th>المنتج</th>
                                     <th class="text-center" width="120">الكود</th>
                                     <th class="text-center" width="100">السعر</th>
@@ -250,13 +250,13 @@
                             <tbody id="selected-offers-body">
                                 @if (!empty($offers))
                                     @forelse ($offers as $offer)
-                                        <tr>
+                                        <tr wire:click="addOffer({{ $offer['id'] }})" style="cursor: pointer;">
                                             <td>{{ $offer['nameoffer'] }}</td>
                                             <td class="text-center">{{ $offer['code'] }}</td>
                                             <td class="text-center">{{ number_format($offer['price']) }}</td>
                                             <td class="text-center">
-                                                <button class="btn btn-sm btn-primary"
-                                                    wire:click="addOffer({{ $offer['id'] }})">
+                                                <button class="btn btn-outline-primary"
+                                                    wire:click.stop="addOffer({{ $offer['id'] }})">
                                                     إضافة
                                                 </button>
                                             </td>
@@ -328,7 +328,7 @@
                                         <td class="text-center">{{ number_format($product['total']) }}</td>
                                         <td>
                                             <button wire:click="removeProduct({{ $product['id'] }})"
-                                                class="btn btn-sm btn-danger">إزالة</button>
+                                                class="btn btn-outline-danger">إزالة</button>
                                         </td>
                                     </tr>
                                 @empty
@@ -373,30 +373,57 @@
                                         <td class="text-center">{{ $offer['code'] }}</td>
                                         <td class="text-center">
                                             <div class="d-flex align-items-center justify-content-center gap-1">
-                                                <button wire:click="decrementOffer({{ $offer['id'] }})"
-                                                    class="btn btn-sm btn-outline-secondary">-</button>
+                                                <!-- Decrement Button -->
+                                                <button wire:loading.attr="disabled"
+                                                    wire:target="decrementOffer({{ $offer['id'] }})"
+                                                    wire:click="decrementOffer({{ $offer['id'] }})"
+                                                    class="btn btn-sm btn-outline-secondary"
+                                                    @disabled($offer['quantity'] <= 0)>
+                                                    <span wire:loading.remove
+                                                        wire:target="decrementOffer({{ $offer['id'] }})">-</span>
+                                                    <span wire:loading
+                                                        wire:target="decrementOffer({{ $offer['id'] }})">
+                                                        <i class="fas fa-spinner fa-spin fa-xs"></i>
+                                                    </span>
+                                                </button>
+
+                                                <!-- Quantity Display -->
                                                 <span class="mx-1">{{ $offer['quantity'] }}</span>
-                                                <button wire:click="incrementOffer({{ $offer['id'] }})"
-                                                    class="btn btn-sm btn-outline-secondary">+</button>
+
+                                                <!-- Increment Button -->
+                                                <button wire:loading.attr="disabled"
+                                                    wire:target="incrementOffer({{ $offer['id'] }})"
+                                                    wire:click="incrementOffer({{ $offer['id'] }})"
+                                                    class="btn btn-sm btn-outline-secondary">
+                                                    <span wire:loading.remove
+                                                        wire:target="incrementOffer({{ $offer['id'] }})">+</span>
+                                                    <span wire:loading
+                                                        wire:target="incrementOffer({{ $offer['id'] }})">
+                                                        <i class="fas fa-spinner fa-spin fa-xs"></i>
+                                                    </span>
+                                                </button>
                                             </div>
                                         </td>
 
                                         <td class="text-center">{{ number_format($offer['price']) }}</td>
 
-
-
                                         <td class="text-center">
                                             {{ number_format($offer['quantity'] * $offer['price']) }}
                                         </td>
 
-
-
-                                        <td>
-                                            <button wire:click="removeOffer({{ $offer['id'] }})"
-                                                class="btn btn-sm btn-danger">إزالة</button>
+                                        <td class="text-center">
+                                            <!-- Remove Button -->
+                                            <button wire:loading.attr="disabled"
+                                                wire:target="removeOffer({{ $offer['id'] }})"
+                                                wire:click="removeOffer({{ $offer['id'] }})"
+                                                class="btn btn-outline-danger">
+                                                <span wire:loading.remove
+                                                    wire:target="removeOffer({{ $offer['id'] }})">إزالة</span>
+                                                <span wire:loading wire:target="removeOffer({{ $offer['id'] }})">
+                                                    <i class="fas fa-spinner fa-spin fa-xs"></i>
+                                                </span>
+                                            </button>
                                         </td>
-
-
                                     </tr>
                                 @empty
                                     <tr>
@@ -445,7 +472,7 @@
             <!-- Action Buttons (اليمين) -->
             <div class="d-flex gap-2 flex-wrap align-items-start" style="min-width: 200px;margin-top:50px">
                 <button type="submit"
-                    class="btn btn-primary d-flex align-items-center justify-content-center py-2 px-4"
+                    class="btn btn-outline-primary d-flex align-items-center justify-content-center py-2 px-4"
                     wire:loading.attr="disabled" wire:target="gitprofit" wire:click="gitprofit">
 
                     <span wire:loading.remove wire:target="gitprofit">

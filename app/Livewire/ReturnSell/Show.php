@@ -6,7 +6,6 @@ namespace App\Livewire\ReturnSell;
 use App\Models\Sell_invoice;
 use App\Models\Sellinfo;
 use Livewire\Component;
-use App\Models\Customer;
 use App\Models\Offer;
 use App\Models\Offer_sell;
 use App\Models\Product;

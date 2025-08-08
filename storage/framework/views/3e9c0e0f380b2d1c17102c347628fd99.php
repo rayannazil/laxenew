@@ -182,7 +182,7 @@
                             data-bs-toggle="collapse" href="#invoicesMenuPremium" role="button"
                             aria-expanded="<?php echo e(Route::is('add_Invoices.create') ? 'true' : 'false'); ?>">
                             <span class="nav-icon"><i class="bi bi-currency-dollar"></i></span>
-                            <span class="nav-text">شراء فواتير</span>
+                            <span class="nav-text">شراء القوائم</span>
                             <span class="nav-arrow"><i class="bi bi-chevron-left"></i></span>
                         </a>
                         <div class="collapse <?php echo e(Route::is('add_Invoices.create') ? 'show' : ''); ?>"
@@ -191,13 +191,13 @@
                                 <li class="nav-item">
                                     <a class="nav-link <?php echo e(Route::is('add_Invoices.create') ? 'active' : ''); ?>"
                                         href="<?php echo e(route('add_Invoices.create')); ?>">
-                                        <span class="nav-text">إضافة فاتورة</span>
+                                        <span class="nav-text">إضافة القوائم</span>
                                     </a>
                                 </li>
                                 <li class="nav-item">
                                     <a class="nav-link <?php echo e(Route::is('add_Invoices.create') ? 'active' : ''); ?>"
                                         href="<?php echo e(route('show_Invoices.create')); ?>">
-                                        <span class="nav-text">عرض الفاتورة</span>
+                                        <span class="nav-text">عرض القوائم</span>
                                     </a>
                                 </li>
 
@@ -210,7 +210,7 @@
                             data-bs-toggle="collapse" href="#offersMenu" role="button"
                             aria-expanded="<?php echo e(Route::is('offers.create') ? 'true' : 'false'); ?>">
                             <span class="nav-icon"><i class="bi bi-gift"></i></span>
-                            <span class="nav-text">إدارة اوفرات</span>
+                            <span class="nav-text">إدارة العروضات</span>
                             <span class="nav-arrow"><i class="bi bi-chevron-left"></i></span>
                         </a>
 
@@ -219,13 +219,13 @@
                                 <li class="nav-item">
                                     <a class="nav-link <?php echo e(Route::is('offers.create') ? 'active' : ''); ?>"
                                         href="<?php echo e(route('offers.create')); ?>">
-                                        <span class="nav-text">إنشاء أوفر</span>
+                                        <span class="nav-text">إنشاء العروض</span>
                                     </a>
                                 </li>
                                 <li class="nav-item">
                                     <a class="nav-link <?php echo e(Route::is('offers.edit') ? 'active' : ''); ?>"
                                         href="<?php echo e(route('offers.edit')); ?>">
-                                        <span class="nav-text">تعديل أوفر</span>
+                                        <span class="nav-text">تعديل العروض</span>
                                     </a>
                                 </li>
 
@@ -253,16 +253,7 @@
                                         <span class="nav-text">إعدادات الموقع</span>
                                     </a>
                                 </li>
-                                <li class="nav-item">
-                                    <a class="nav-link" href="#">
-                                        <span class="nav-text">إعدادات الدفع</span>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link" href="#">
-                                        <span class="nav-text">إعدادات البريد</span>
-                                    </a>
-                                </li>
+                                
                             </ul>
                         </div>
                     </li>

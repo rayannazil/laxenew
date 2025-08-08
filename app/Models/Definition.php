@@ -18,6 +18,7 @@ class Definition extends Model
         'type_id',
         'madin',
         'image',
+        'delivery_type',
         'is_active'
     ];
 

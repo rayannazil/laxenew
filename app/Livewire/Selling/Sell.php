@@ -760,7 +760,7 @@ class Sell extends Component
         ];
 
 
-        $this->completeSale($invoiceData);
+        // $this->completeSale($invoiceData);
 
         flash()->success('تمت عملية البيع بنجاح');
 

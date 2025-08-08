@@ -201,70 +201,71 @@
                                         {{ number_format($invoice->customer?->profit_invoice_after_discount ?? 0) }}
 
                                 </td>
-                                <td class="text-center">
-                                    <div class="dropdown">
-                                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle px-2 py-1"
-                                            data-bs-toggle="dropdown" aria-expanded="false"
-                                            aria-label="Invoice actions">
-                                            <i class="fas fa-ellipsis-h"></i>
-                                        </button>
-                                        <ul class="dropdown-menu dropdown-menu-end shadow-sm"
-                                            style="min-width: 220px;">
-                                            <!-- Print -->
-                                            <li>
-                                                <button class="dropdown-item d-flex align-items-center py-2 px-3"
-                                                    wire:click="print({{ $invoice->id }})">
-                                                    <i class="fas fa-print text-primary me-3 fs-6"></i>
-                                                    <span class="fw-medium">طباعة الفاتورة</span>
-                                                </button>
-                                            </li>
+                               <td class="text-center">
+    <div class="dropstart">  
+        <button class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Invoice actions">
+            <i class="fas fa-ellipsis-h"></i>
+        </button>
+       <ul class="dropdown-menu shadow p-2" style="width: 270px; white-space: nowrap; margin-right: 10px;">
+<div class="d-flex flex-nowrap gap-3">
+             <li class="d-inline-block">
+                <!-- Print -->
+                <button class="btn btn btn-outline-primary px-2"
+                        wire:click="print({{ $invoice->id }})"
+                        title="طباعة الفاتورة">
+                    <i class="fas fa-print me-1"></i>
+                </button>
+            </li>
+             
+             <li class="d-inline-block">
+                <!-- Add Products -->
+                <button class="btn btn btn-outline-success px-2"
+                        data-bs-toggle="modal" data-bs-target="#addinvoiceproduct"
+                        wire:click="numinvoice({{ $invoice->num_invoice_sell }})"
+                        title="إضافة منتجات">
+                    <i class="fas fa-cart-plus me-1"></i>
+                </button>
+            </li>
+             <li class="d-inline-block">
+                <!-- Mark as Paid -->
+            <button class="btn btn-outline-danger px-2"
+        wire:click="payment({{ $invoice->id }})"
+        title="إرجاع الدفع">
+    <i class="fas fa-money-bill-wave me-1"></i>
+</button>
 
-                                            <!-- Add Products -->
-                                            <li>
-                                                <button class="dropdown-item d-flex align-items-center py-2 px-3"
-                                                    data-bs-toggle="modal" data-bs-target="#addinvoiceproduct"
-                                                    wire:click="numinvoice({{ $invoice->num_invoice_sell }})">
-                                                    <i class="fas fa-cart-plus text-success me-3 fs-6"></i>
-                                                    <span class="fw-medium">إضافة منتجات</span>
-                                                </button>
-                                            </li>
-
-                                            <!-- Mark as Paid -->
-                                            <li>
-                                                <button class="dropdown-item d-flex align-items-center py-2 px-3"
-                                                    wire:click="payment({{ $invoice->id }})">
-                                                    <i class="fas fa-check-circle text-success me-3 fs-6"></i>
-                                                    <span class="fw-medium">إرجاع الدفع</span>
-                                                </button>
-                                            </li>
-
-                                            <!-- Edit Invoice -->
-                                            <li>
-                                                <button class="dropdown-item d-flex align-items-center py-2 px-3"
-                                                    data-bs-toggle="modal" data-bs-target="#EditInvoice"
-                                                    wire:click="numinvoice({{ $invoice->num_invoice_sell }})">
-                                                    <i class="fas fa-edit text-warning me-3 fs-6"></i>
-                                                    <span class="fw-medium">تعديل الفاتورة</span>
-                                                </button>
-                                            </li>
-
-                                            <!-- Divider -->
-                                            <li>
-                                                <hr class="dropdown-divider my-1 mx-3">
-                                            </li>
-
-                                            <!-- Delete -->
-                                            <li>
-                                                <button
-                                                    class="dropdown-item d-flex align-items-center py-2 px-3 text-danger"
-                                                    wire:click.prevent="$dispatch('confirmDelete', { id: {{ $invoice->id }} })">
-                                                    <i class="fas fa-trash-alt me-3 fs-6"></i>
-                                                    <span class="fw-medium">حذف الفاتورة</span>
-                                                </button>
-                                            </li>
-                                        </ul>
-                                    </div>
-                                </td>
+            </li>
+             <li class="d-inline-block">
+                <!-- Edit Invoice -->
+                <button class="btn btn btn-outline-warning px-2"
+                        data-bs-toggle="modal" data-bs-target="#EditInvoice"
+                        wire:click="numinvoice({{ $invoice->num_invoice_sell }})"
+                        title="تعديل الفاتورة">
+                    <i class="fas fa-edit me-1"></i>
+                </button>
+            </li>
+             <li class="d-inline-block">
+                <!-- Delete -->
+                <button class="btn btn btn-outline-danger px-2"
+                        wire:click.prevent="$dispatch('confirmDelete', { id: {{ $invoice->id }} })"
+                        title="حذف الفاتورة">
+                    <i class="fas fa-trash-alt me-1"></i>
+                </button>
+            </li>
+            
+                </div>
+                
+               
+                
+               
+                
+               
+                
+               
+           
+        </ul>
+    </div>
+</td>
                             @empty
                             <tr>
                                 <td colspan="11" class="text-center py-5 text-muted">
@@ -352,15 +353,15 @@
             }
 
             /* Dropdown Styles */
-            .dropdown-menu {
-                border: none;
-                box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
-            }
-
-            .dropdown-item {
-                padding: 0.5rem 1.5rem;
-                transition: all 0.2s ease;
-            }
+           .dropdown-menu {
+            border: none;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        }
+      
+        .dropdown-item {
+            padding: 0.5rem 1.5rem;
+            transition: all 0.2s ease;
+        }
 
             .dropdown-item:hover {
                 background-color: rgba(13, 110, 253, 0.1);

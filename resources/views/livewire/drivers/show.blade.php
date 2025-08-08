@@ -31,13 +31,13 @@
                                 <!-- Edit Button - Now targets the correct modal -->
                                 <button data-bs-toggle="modal" data-bs-target="#editModal{{ $driver->id }}"
                                     class="btn btn-sm btn-outline-primary d-flex align-items-center py-1">
-                                    <i class="fas fa-edit me-1"></i> تعديل
-                                </button>
+                                    <i class="fas fa-edit me-1" style="font-size: 1.2rem;"></i>
+                                 </button>
 
-                                <button wire:click.prevent="deleteConfirmation({{ $driver->id }})"
+                                {{-- <button wire:click.prevent="deleteConfirmation({{ $driver->id }})"
                                     class="btn btn-sm btn-outline-danger d-flex align-items-center py-1">
                                     <i class="fas fa-trash-alt mr-1"></i> حذف
-                                </button>
+                                </button> --}}
                             </div>
                         </td>
                     </tr>
@@ -54,12 +54,12 @@
     </div>
 
     <!-- Modals placed outside the table -->
-    @foreach($drivers as $driver)
+    @foreach ($drivers as $driver)
         <div class="modal fade" id="editModal{{ $driver->id }}" data-bs-backdrop="static" data-bs-keyboard="false"
             tabindex="-1" aria-labelledby="editModalLabel{{ $driver->id }}" aria-hidden="true" wire:ignore.self>
             <div class="modal-dialog modal-lg">
                 <div class="modal-content" style="padding: 10px">
-                    <div class="modal-header" class="card-header text-black py-3" >
+                    <div class="modal-header" class="card-header text-black py-3">
                         <h4 class="modal-title">تعديل الحساب</h4>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>

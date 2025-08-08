@@ -103,14 +103,24 @@
                                             <div
                                                 class="quantity-control d-flex align-items-center justify-content-center">
                                                 <!-- Increment Button -->
-                                                <button
+                                                <button wire:loading.attr="disabled"
+                                                    wire:target="incrementProduct({{ $gitproduct->product_id }},{{ $gitproduct->price }})"
                                                     wire:click="incrementProduct({{ $gitproduct->product_id }},{{ $gitproduct->price }})"
                                                     class="btn btn-quantity plus" title="زيادة الكمية">
-                                                    <svg width="12" height="12" viewBox="0 0 12 12"
-                                                        fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                        <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="2"
-                                                            stroke-linecap="round" />
-                                                    </svg>
+
+                                                    <span wire:loading.remove
+                                                        wire:target="incrementProduct({{ $gitproduct->product_id }},{{ $gitproduct->price }})">
+                                                        <svg width="12" height="12" viewBox="0 0 12 12"
+                                                            fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                            <path d="M6 1V11M1 6H11" stroke="currentColor"
+                                                                stroke-width="2" stroke-linecap="round" />
+                                                        </svg>
+                                                    </span>
+
+                                                    <span wire:loading
+                                                        wire:target="incrementProduct({{ $gitproduct->product_id }},{{ $gitproduct->price }})">
+                                                        <i class="fas fa-spinner fa-spin fa-xs"></i>
+                                                    </span>
                                                 </button>
 
                                                 <!-- Quantity Display -->
@@ -119,15 +129,25 @@
                                                 </span>
 
                                                 <!-- Decrement Button -->
-                                                <button
+                                                <button wire:loading.attr="disabled"
+                                                    wire:target="decrementProduct({{ $gitproduct->product_id }},{{ $gitproduct->price }})"
                                                     wire:click="decrementProduct({{ $gitproduct->product_id }},{{ $gitproduct->price }})"
                                                     class="btn btn-quantity minus" @disabled($gitproduct->quantity <= 0)
                                                     title="إنقاص الكمية">
-                                                    <svg width="12" height="2" viewBox="0 0 12 2"
-                                                        fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                        <path d="M11 1H1" stroke="currentColor" stroke-width="2"
-                                                            stroke-linecap="round" />
-                                                    </svg>
+
+                                                    <span wire:loading.remove
+                                                        wire:target="decrementProduct({{ $gitproduct->product_id }},{{ $gitproduct->price }})">
+                                                        <svg width="12" height="2" viewBox="0 0 12 2"
+                                                            fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                            <path d="M11 1H1" stroke="currentColor" stroke-width="2"
+                                                                stroke-linecap="round" />
+                                                        </svg>
+                                                    </span>
+
+                                                    <span wire:loading
+                                                        wire:target="decrementProduct({{ $gitproduct->product_id }},{{ $gitproduct->price }})">
+                                                        <i class="fas fa-spinner fa-spin fa-xs"></i>
+                                                    </span>
                                                 </button>
                                             </div>
                                         </td>
@@ -185,11 +205,13 @@
                                         <td class="text-center">
                                             <div
                                                 class="quantity-control d-flex align-items-center justify-content-center">
-                                                <button wire:loading.attr="disabled" wire:target="incrementOffer"
+                                                <button wire:loading.attr="disabled"
+                                                    wire:target="incrementOffer({{ $gitoffer['id'] }})"
                                                     wire:click="incrementOffer({{ $gitoffer['id'] }})"
                                                     class="btn btn-quantity plus" title="زيادة الكمية">
 
-                                                    <span wire:loading.remove wire:target="incrementOffer">
+                                                    <span wire:loading.remove
+                                                        wire:target="incrementOffer({{ $gitoffer['id'] }})">
                                                         <svg width="12" height="12" viewBox="0 0 12 12"
                                                             fill="none" xmlns="http://www.w3.org/2000/svg">
                                                             <path d="M6 1V11M1 6H11" stroke="currentColor"
@@ -197,8 +219,9 @@
                                                         </svg>
                                                     </span>
 
-                                                    <span wire:loading wire:target="incrementOffer">
-                                                        <i class="fas fa-spinner fa-spin"></i>
+                                                    <span wire:loading
+                                                        wire:target="incrementOffer({{ $gitoffer['id'] }})">
+                                                        <i class="fas fa-spinner fa-spin fa-xs"></i>
                                                     </span>
                                                 </button>
 
